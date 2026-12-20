@@ -1,0 +1,8 @@
+{
+  "scope": "FTP RETR/REST 被动模式文件下载校验：校验 PASV 端口、断点续传强制二进制 TYPE I 模式及 226 完成码。",
+  "domain": "二进制/ASCII 模式、REST 偏移、PASV 端口边界、服务端回复码与字节完整性组合。",
+  "mutant": [
+    "rest_offset > 0 && !binary_mode",
+    "rest_offset >= 0 && !binary_mode"
+  ]
+}
