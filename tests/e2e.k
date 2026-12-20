@@ -19,5 +19,12 @@ fn main() {
     // 03: zero-byte file complete
     let r0 = transfer_ftp::retrieve_file("empty.bin", 1024, true, 0, 0, 0, 226);
     assert(r0.ok && r0.completed);
+    // diagnostic coverage
+    assert(transfer_ftp::ftp_diagnostic(0) == "ok");
+    assert(transfer_ftp::ftp_diagnostic(1) == "unsafe_ftp_filename_or_pasv_port");
+    assert(transfer_ftp::ftp_diagnostic(2) == "resume_requires_binary_type_i");
+    assert(transfer_ftp::ftp_diagnostic(3) == "ftp_transfer_incomplete_or_bad_reply");
+    assert(transfer_ftp::ftp_diagnostic(99) == "unknown_ftp_error");
+    assert(transfer_ftp::ftp_diagnostic(-1) == "unknown_ftp_error");
     print("E2E OK");
 }
