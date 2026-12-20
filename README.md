@@ -1,6 +1,6 @@
 # k-transfer-ftp
 
-K0506 · 历史文件协议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0506 · 历史文件协议 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 FTP RETR/REST 被动模式文件下载校验：校验 PASV 端口、断点续传强制二进制 TYPE I 模式及 226 完成码。
 
@@ -11,7 +11,7 @@ FTP RETR/REST 被动模式文件下载校验：校验 PASV 端口、断点续传
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_ftp;`：
 
 ```sh
-k add kense-labs/k-transfer-ftp --version "^0.1.0"
+k add kense-labs/k-transfer-ftp --version "^0.1.1"
 k lock
 k audit
 ```
