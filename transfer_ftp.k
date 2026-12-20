@@ -1,6 +1,6 @@
 namespace transfer_ftp;
 import std;
-import .internal.core;
+import .internal.transfer_ftp_core;
 
 struct FtpResult {
     ok:                bool = false,
@@ -26,7 +26,7 @@ fn retrieve_file(
     received_bytes: i64,
     reply_code:     i64,
 ) -> FtpResult {
-    if !core::safe_rel_name(filename) || pasv_port < 1024 || pasv_port > 65535 || rest_offset < 0 || expected_total < 0 {
+    if !transfer_ftp_core::safe_rel_name(filename) || pasv_port < 1024 || pasv_port > 65535 || rest_offset < 0 || expected_total < 0 {
         return FtpResult { ok: false, rc: 1, .. };
     }
     if rest_offset > 0 && !binary_mode {

@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_ftp_core;
 import std;
 
 fn safe_rel_name(name: const u8[:]) -> bool {
