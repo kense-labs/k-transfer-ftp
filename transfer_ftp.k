@@ -9,7 +9,7 @@ struct FtpResult {
     completed:         bool = false,
 }
 
-fn ftp_diagnostic(rc: i64) -> const u8[:] {
+inline fn ftp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsafe_ftp_filename_or_pasv_port"; }
     if rc == 2 { return "resume_requires_binary_type_i"; }
@@ -17,7 +17,7 @@ fn ftp_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_ftp_error";
 }
 
-fn retrieve_file(
+inline fn retrieve_file(
     filename:       const u8[:],
     pasv_port:      i64,
     binary_mode:    bool,
